@@ -357,3 +357,30 @@ test("Fetch person identifier validation flag", async () => {
     validated: null,
   });
 }, 20000);
+
+test("Fetch person by public identifier", async () => {
+  const server = await createTestServer();
+  await runCypherFile("tests/data/graph.cypher");
+
+  const res = await server.executeOperation({
+    query: `
+      query {
+        people(where: { public_id: "3d9f1b62-7c4e-4a85-b0d1-6e2f8a57c390" }) {
+          uid
+          public_id
+        }
+      }
+    `,
+  });
+  const body = res.body;
+  if (body?.kind !== "single") fail("Expected single result");
+  expect(body.singleResult.errors).toBeUndefined();
+  expect(body.singleResult.data).toEqual({
+    people: [
+      {
+        uid: "local-jdurand@univ-domain.edu",
+        public_id: "3d9f1b62-7c4e-4a85-b0d1-6e2f8a57c390",
+      },
+    ],
+  });
+}, 20000);
