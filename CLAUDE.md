@@ -72,6 +72,10 @@ Expected label sets by taxonomy level:
 
 In the test fixture, all `local-xxx` nodes have `external: false`; all `uai-xxx` nodes have `external: true`.
 
+### `public_id` field
+
+Internal `Person` and `OrganizationUnit` nodes carry a `public_id`: an opaque UUID assigned by IKG, which can be published in place of the `uid`, since the latter often contains a local identifier. It is `null` for external nodes, and for all nodes until `public-ids assign` has been run in IKG.
+
 ### Relationship property types
 
 Two `@relationshipProperties` types carry edge metadata on org-to-org relationships:

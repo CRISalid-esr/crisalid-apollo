@@ -12,6 +12,7 @@ type TextLiteral = {
 
 type OrganizationUnit = {
   uid: string;
+  public_id?: string | null;
   external: boolean | null;
   generic_type: string;
   national_type: string | null;
@@ -61,6 +62,7 @@ test("ResearchUnit relationships: member_of and part_of", async () => {
     query {
       organizationUnits(where: { generic_type: "unit" }) {
         uid
+        public_id
         external
         generic_type
         national_type
@@ -140,6 +142,7 @@ test("ResearchUnit relationships: member_of and part_of", async () => {
 
   const unit = data.organizationUnits[0];
   expect(unit.uid).toBe("local-123456");
+  expect(unit.public_id).toBe("5b0f6c1e-8d2a-4f37-9c64-1e7a90b3d852");
   expect(unit.external).toBe(false);
   expect(unit.generic_type).toBe("unit");
   expect(unit.national_type).toBe("UMR");
@@ -257,6 +260,7 @@ test("Institution is member_of EPE institution", async () => {
     query {
       organizationUnits(where: { uid: "uai-02345" }) {
         uid
+        public_id
         external
         generic_type
         national_type
@@ -299,6 +303,7 @@ test("Institution is member_of EPE institution", async () => {
 
   const institution = data.organizationUnits[0];
   expect(institution.uid).toBe("uai-02345");
+  expect(institution.public_id).toBeNull();
   expect(institution.external).toBe(true);
   expect(institution.generic_type).toBe("institution");
   expect(institution.long_labels).toContainEqual({

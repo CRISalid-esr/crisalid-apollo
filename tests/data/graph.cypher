@@ -1,4 +1,4 @@
-CREATE (p:Person {uid: 'local-jdurand@univ-domain.edu'})
+CREATE (p:Person {uid: 'local-jdurand@univ-domain.edu', public_id: '3d9f1b62-7c4e-4a85-b0d1-6e2f8a57c390'})
 
 CREATE (i1:AgentIdentifier {type: 'local', value: 'jdurand@univ-domain.edu'})
 CREATE (i2:AgentIdentifier {type: 'idref', value: '012345678', validated: true})
@@ -8,7 +8,7 @@ MERGE (p)-[:HAS_IDENTIFIER]->(i1)
 MERGE (p)-[:HAS_IDENTIFIER]->(i2)
 MERGE (p)-[:HAS_IDENTIFIER]->(i3)
 
-CREATE (rs:OrganizationUnit:Unit:ResearchUnit {uid: 'local-123456', external: false, generic_type: 'unit', national_type: 'UMR', hal_collection: 'https://hal.science/LRA', website_address: ['https://lra.example.org', 'https://www.lra.example.org']})
+CREATE (rs:OrganizationUnit:Unit:ResearchUnit {uid: 'local-123456', public_id: '5b0f6c1e-8d2a-4f37-9c64-1e7a90b3d852', external: false, generic_type: 'unit', national_type: 'UMR', hal_collection: 'https://hal.science/LRA', website_address: ['https://lra.example.org', 'https://www.lra.example.org']})
 CREATE (rsi1:AgentIdentifier {type: 'local', value: '123456'})
 CREATE (rsln1:Literal {language: 'fr', value: 'Laboratoire de recherche en astrophysique', type: 'organization_long_label'})
 CREATE (rssn1:Literal {language: 'fr', value: 'LRA', type: 'organization_short_label'})
@@ -58,7 +58,7 @@ MERGE (p)-[:EMPLOYED_AT {position_code: 'PR'}]->(in)
 
 MERGE (rs)-[:MEMBER_OF {position: 'main_supervision', start_date: date('2000-01-01')}]->(in)
 
-CREATE (dept:OrganizationUnit:InstitutionSubdivision {uid: 'local-DEPT-PHY-001', external: false, generic_type: 'institution_subdivision'})
+CREATE (dept:OrganizationUnit:InstitutionSubdivision {uid: 'local-DEPT-PHY-001', public_id: 'a47e20c9-51f8-4d3b-8e96-c0b7d3f1625a', external: false, generic_type: 'institution_subdivision'})
 CREATE (deptln1:Literal {language: 'fr', value: 'Département de physique', type: 'organization_long_label'})
 CREATE (deptln2:Literal {language: 'en', value: 'Physics Department', type: 'organization_long_label'})
 CREATE (deptlt1:Literal {language: 'fr', value: 'Département', type: 'organization_local_type'})
@@ -82,7 +82,7 @@ MERGE (rs)-[:MEMBER_OF {start_date: date('2000-01-01')}]->(dept)
 MERGE (p)-[:MEMBER_OF]->(dept)
 MERGE (dept)-[:PART_OF {start_date: date('1995-01-01')}]->(in)
 
-CREATE (fac:OrganizationUnit:InstitutionSubdivision {uid: 'local-FAC-SCI-001', external: false, generic_type: 'institution_subdivision', national_type: 'FAC'})
+CREATE (fac:OrganizationUnit:InstitutionSubdivision {uid: 'local-FAC-SCI-001', public_id: 'e81d3f56-6a0c-4b92-b7e3-20c5f8a9164d', external: false, generic_type: 'institution_subdivision', national_type: 'FAC'})
 CREATE (facln1:Literal {language: 'fr', value: 'Faculté des sciences', type: 'organization_long_label'})
 CREATE (facln2:Literal {language: 'en', value: 'Science faculty', type: 'organization_long_label'})
 
@@ -131,7 +131,7 @@ MERGE (ena)-[:HAS_DESCRIPTION]->(enadesc2)
 
 MERGE (rs)-[:MEMBER_OF {position: 'associated_supervision', start_date: date('2005-01-01')}]->(ena)
 
-CREATE (team:OrganizationUnit:Team {uid: 'local-TEAM-ASTRO-001', external: false, generic_type: 'team', national_type: 'TEAM'})
+CREATE (team:OrganizationUnit:Team {uid: 'local-TEAM-ASTRO-001', public_id: '08f7b2d3-95e1-4c48-a26b-d4130e6fc79a', external: false, generic_type: 'team', national_type: 'TEAM'})
 CREATE (teamln1:Literal {language: 'fr', value: "Groupe d'astrophysique observationnelle", type: 'organization_long_label'})
 CREATE (teamln2:Literal {language: 'en', value: 'Observational astrophysics group', type: 'organization_long_label'})
 CREATE (teamlt1:Literal {language: 'fr', value: 'Groupe', type: 'organization_local_type'})
@@ -149,7 +149,7 @@ MERGE (team)-[:HAS_DESCRIPTION]->(teamdesc2)
 MERGE (team)-[:PART_OF {start_date: date('2010-01-01')}]->(rs)
 MERGE (p)-[:MEMBER_OF]->(team)
 
-CREATE (axis:OrganizationUnit:UnitSubdivision {uid: 'local-AXIS-OBS-001', external: false, generic_type: 'unit_subdivision'})
+CREATE (axis:OrganizationUnit:UnitSubdivision {uid: 'local-AXIS-OBS-001', public_id: 'f26c8a14-0be7-4395-9d5f-71a3e4c0b86d', external: false, generic_type: 'unit_subdivision'})
 CREATE (axisln1:Literal {language: 'fr', value: "Axe astrophysique observationnelle", type: 'organization_long_label'})
 CREATE (axisln2:Literal {language: 'en', value: 'Observational astrophysics axis', type: 'organization_long_label'})
 CREATE (axislt1:Literal {language: 'fr', value: 'Axe de recherche', type: 'organization_local_type'})

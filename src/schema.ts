@@ -7,6 +7,7 @@ type AgentIdentifier @node {
 }
 type OrganizationUnit @node {
     uid: ID!
+    public_id: ID
     external: Boolean
     generic_type: String!
     national_type: String
@@ -39,6 +40,7 @@ type PersonName @node {
 }
 type Person @node {
     uid: ID!
+    public_id: ID
     display_name: String
     names: [PersonName!]! @relationship(type: "HAS_NAME", direction: OUT)
     identifiers: [AgentIdentifier!]! @relationship(type: "HAS_IDENTIFIER", direction: OUT)
