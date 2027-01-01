@@ -441,3 +441,24 @@ MERGE (p)-[:HAS_CONTRIBUTION]->(c_doc_2)
 MERGE (c_doc_1)-[:HAS_AFFILIATION_STATEMENT]->(ao_state_1)
 MERGE (c_doc_2)-[:HAS_AFFILIATION_STATEMENT]->(ao_root)
 
+// --- Responsibilities ---
+CREATE (pos_dir:ResponsibilityPosition {code: 'D30/DIR_LABO', generic_code: 'D30', local_code: 'DIR_LABO', category: 'organizational'})
+CREATE (pos_dir_fr:Literal {language: 'fr', value: 'Directeur·rice de laboratoire', type: 'responsibility_position_label'})
+CREATE (pos_dir_en:Literal {language: 'en', value: 'Laboratory Director', type: 'responsibility_position_label'})
+CREATE (pos_dir)-[:HAS_LABEL]->(pos_dir_fr)
+CREATE (pos_dir)-[:HAS_LABEL]->(pos_dir_en)
+CREATE (pos_admin:ResponsibilityPosition {code: 'FUNC_ADMIN', generic_code: 'FUNC_ADMIN', category: 'access_control'})
+
+// Ended, with a label of its own
+CREATE (resp1:Involvement:Responsibility {uid: 'e2a7c4d0-51b8-4f6e-9a3d-7c0b1f8e2d64', source: 'cli', start_date: date('2019-09-01'), end_date: date('2023-08-31')})
+CREATE (resp1_label:Literal {language: 'fr', value: 'Directrice par intérim', type: 'responsibility_label'})
+CREATE (p)-[:HAS_RESPONSIBILITY]->(resp1)
+CREATE (resp1)-[:HAS_TARGET]->(rs)
+CREATE (resp1)-[:HAS_POSITION]->(pos_dir)
+CREATE (resp1)-[:HAS_LABEL]->(resp1_label)
+
+// Without dates
+CREATE (resp2:Involvement:Responsibility {uid: '90f3b6a1-2c7d-4e58-8b14-d5a6e9c03f72', source: 'cli'})
+CREATE (p)-[:HAS_RESPONSIBILITY]->(resp2)
+CREATE (resp2)-[:HAS_TARGET]->(rs)
+CREATE (resp2)-[:HAS_POSITION]->(pos_admin)

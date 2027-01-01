@@ -384,3 +384,35 @@ test("Fetch person by public identifier", async () => {
     ],
   });
 }, 20000);
+
+test("Tell whether a person has documents", async () => {
+  const server = await createTestServer();
+  await runCypherFile("tests/data/documents_of_people.cypher");
+
+  const { body } = await server.executeOperation({
+    query: `
+      query {
+        people(sort: [{ uid: ASC }]) { uid has_documents }
+        with_documents: people(
+          where: { has_documents_EQ: true }
+          sort: [{ uid: ASC }]
+        ) { uid }
+      }
+    `,
+  });
+  if (body.kind !== "single") throw new Error("Expected a single result");
+  expect(body.singleResult.errors).toBeUndefined();
+  expect(body.singleResult.data).toEqual({
+    people: [
+      { uid: "local-absorbed-and-surviving", has_documents: true },
+      { uid: "local-absorbed-document-only", has_documents: false },
+      { uid: "local-document-without-flag", has_documents: true },
+      { uid: "local-project-contribution-only", has_documents: false },
+      { uid: "local-without-contribution", has_documents: false },
+    ],
+    with_documents: [
+      { uid: "local-absorbed-and-surviving" },
+      { uid: "local-document-without-flag" },
+    ],
+  });
+}, 20000);
