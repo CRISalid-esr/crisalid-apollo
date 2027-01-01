@@ -21,6 +21,7 @@ tests/
     graph.cypher — canonical Cypher fixture for all integration tests
   integration/
     person.test.ts        — person queries, memberships, employments
+    responsibility.test.ts — responsibilities and their positions
     organization.test.ts  — organization unit queries, MEMBER_OF / PART_OF
 ```
 ---
@@ -87,6 +88,14 @@ Person relationships use separate types:
 
 - **`Membership`** — on `Person -[:MEMBER_OF]-> OrganizationUnit`: `start_date`, `end_date`, `position_code`
 - **`Employment`** — on `Person -[:EMPLOYED_AT]-> OrganizationUnit`: `start_date`, `end_date`, `position_code`
+
+### Responsibilities
+
+A responsibility is a node, not an edge: `Person -[:HAS_RESPONSIBILITY]-> Responsibility -[:HAS_TARGET]-> OrganizationUnit`, with a `ResponsibilityPosition` (`HAS_POSITION`) whose `category` is `organizational` or `access_control`. IKG guarantees exactly one person, organization and position for each, but they are exposed as lists, like `Contribution.contributor`. Both dates are optional and inclusive; past and future responsibilities are returned too.
+
+### `has_documents` field
+
+Computed on `Person`: true if the person contributes to at least one document that is not flagged `to_be_deleted`. Searching `documents` by contributor gives the same answer, but takes seconds for a person who has none.
 
 ### Relationship direction
 

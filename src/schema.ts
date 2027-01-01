@@ -46,8 +46,17 @@ type Person @node {
     identifiers: [AgentIdentifier!]! @relationship(type: "HAS_IDENTIFIER", direction: OUT)
     memberships: [OrganizationUnit!]! @relationship(type: "MEMBER_OF", direction: OUT, properties: "Membership")
     employments: [OrganizationUnit!]! @relationship(type: "EMPLOYED_AT", direction: OUT, properties: "Employment")
+    responsibilities: [Responsibility!]! @relationship(type: "HAS_RESPONSIBILITY", direction: OUT)
     recorded_by: [SourcePerson!]! @relationship(type:"RECORDED_BY", direction: OUT)
     external: Boolean
+    # Duplicates awaiting removal do not count
+    has_documents: Boolean! @cypher(statement: """
+    RETURN EXISTS {
+        MATCH (this)-[:HAS_CONTRIBUTION]->(:Contribution)<-[:HAS_CONTRIBUTION]-(document:Document)
+        WHERE coalesce(document.to_be_deleted, false) = false
+    } AS has_documents
+    """,
+        columnName: "has_documents")
 }
 type Employment @relationshipProperties {
     start_date: Date
@@ -58,6 +67,24 @@ type Membership @relationshipProperties {
     start_date: Date
     end_date: Date
     position_code: String
+}
+type Responsibility @node {
+    uid: ID!
+    source: String!
+    start_date: Date
+    end_date: Date
+    person: [Person!]! @relationship(type: "HAS_RESPONSIBILITY", direction: IN)
+    organization: [OrganizationUnit!]! @relationship(type: "HAS_TARGET", direction: OUT)
+    position: [ResponsibilityPosition!]! @relationship(type: "HAS_POSITION", direction: OUT)
+    # One-off labels, which take precedence over those of the position
+    labels: [Literal!]! @relationship(type: "HAS_LABEL", direction: OUT)
+}
+type ResponsibilityPosition @node {
+    code: String!
+    generic_code: String!
+    local_code: String
+    category: String!
+    labels: [Literal!]! @relationship(type: "HAS_LABEL", direction: OUT)
 }
 type Place @node {
     latitude: Float!
